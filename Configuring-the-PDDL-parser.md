@@ -59,4 +59,6 @@ As an example, here are the two hardcoded custom patterns that the extension is 
     
     /(error|warning) at line (\\d+), column (\\d+), file \\(($(filePaths))\\)\\s*:\\s*(.+)/ig/4,1,2,3,5
 
+To learn more about how exactly such settings are handled by Visual Studio Code, read this page: https://code.visualstudio.com/docs/getstarted/settings
+
 If you have other parsers that are not listed here and want to share a pointer to them and recommended configuration, let me know (dolejsi_pddl at outlook dot com) and I will add the description here.
