@@ -21,7 +21,7 @@ It maybe useful to print this page, clip the table below and glue it to the side
 | Fold | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> | <kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>[</kbd> | Folds the innermost uncollapsed region at the cursor |
 | Unfold | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>]</kbd> | <kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>]</kbd> | Unfolds the collapsed region at the cursor |
 | Fold All | <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>0</kbd> (zero) | <kbd>⌘</kbd>+<kbd>K</kbd> <kbd>⌘</kbd>+<kbd>0</kbd> (zero) | Folds all regions in the editor |
-| Unfold All | (<kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>J</kbd> | <kbd>⌘</kbd>+<kbd>K</kbd> <kbd>⌘</kbd>+<kbd>J</kbd> | Unfolds all regions in the editor |
+| Unfold All | <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>J</kbd> | <kbd>⌘</kbd>+<kbd>K</kbd> <kbd>⌘</kbd>+<kbd>J</kbd> | Unfolds all regions in the editor |
 
 See/print other keyboard shortcuts for [Windows, Mac and Linux](https://code.visualstudio.com/docs/getstarted/keybindings#_keyboard-shortcuts-reference).
 
