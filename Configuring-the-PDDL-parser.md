@@ -5,7 +5,7 @@ End users can configure the PDDL extension to use their own PDDL parser to valid
 * parser executables
 * parsing service
 
-To configure a parser, invoke the "Configure PDDL parser" command (using Ctrl + Shft + P) and follow the instructions.
+To configure a parser, invoke the "Configure PDDL parser" command (using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and follow the instructions.
 
 ![Parser configuration via the UI](img/PDDL_parser_configuration.gif)
 
