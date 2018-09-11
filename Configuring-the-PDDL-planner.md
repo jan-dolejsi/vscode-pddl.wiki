@@ -7,7 +7,7 @@ End users can configure the PDDL extension to use their own PDDL planner. There 
 
 To configure a planner, invoke the "Configure PDDL planner" command (using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and follow the instructions.
 
-For parser executables, your configuration will be stored in following settings:
+For planner executables, your configuration will be stored in following settings:
 - `pddlPlanner.executableOrService` (mandatory settings pointing to the executable/command)
 - `pddlPlanner.executableOptions` (optional specification of command line arguments)
 - `pddlPlanner.epsilonTimeStep` (optional epsilon time step value defaulted to 0.001)
