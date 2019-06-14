@@ -1,4 +1,4 @@
-# PDDL Parsers
+# PDDL Parsers #
 
 End users can configure the PDDL extension to use their own PDDL parser to validate their PDDL input files using their own parser. Such parser may validate PDDL domain and problem files for syntactic, lexical, or even logical issues. It may generate Errors, Warnings, Information or Hint. There are two shapes of parsers supported:
 
@@ -10,14 +10,15 @@ To configure a parser, invoke the "Configure PDDL parser" command (using <kbd>Ct
 ![Parser configuration via the UI](img/PDDL_parser_configuration.gif)
 
 For parser executables, your configuration will be stored in following settings:
-- `pddlParser.executableOrService` (mandatory settings pointing to the executable/command)
-- `pddlParser.executableOptions` (optional specification of command line arguments)
-- `pddlParser.problemPattern` (optional regular expression pattern for matching problems in the parser output)
+
+* `pddlParser.executableOrService` (mandatory settings pointing to the executable/command)
+* `pddlParser.executableOptions` (optional specification of command line arguments)
+* `pddlParser.problemPattern` (optional regular expression pattern for matching problems in the parser output)
 
 For parser service, specify the url into the `pddlParser.executableOrService` setting e.g. http[s]://server/parse
 If you are interested to build your own service, email me at dolejsi_pddl at outlook dot com and I can share the openapi.yaml, which is a contract the extension expects such service to fulfill. 
 
-## Recommended configuration for commonly used PDDL parsers
+## Recommended configuration for commonly used PDDL parsers ##
 
 ### PDDL4J ###
 
@@ -31,9 +32,9 @@ and command line options (`pddlParser.executableOptions`):
 
 where `-o` and `-f` are the switches expected by the parser. 
 
-### POPF Parser ###
+### VAL Parser ###
 
-Maria Fox created a `Parser.exe` derived from the [POPF](https://github.com/LCAS/popf) planner. Assuming you have the location of the executable included into your `%path%` environment variable, simply specify it as the parser executable (`pddlParser.executableOrService` setting):
+The [VAL toolset](https://github.com/KCL-Planning/VAL) includes a parser `Parser[.exe]`. It is the same parser used inside the [POPF](https://github.com/LCAS/popf) planner. Assuming you have the location of the executable included into your `%path%` environment variable, simply specify set the name of the parser executable (`pddlParser.executableOrService` setting):
 
     Parser.exe
 
@@ -58,9 +59,9 @@ Lastly, the `order` part is a comma-separated list of the capturing groups insid
 As an example, here are the two hardcoded custom patterns that the extension is already programmed to use (first corresponds to the POPF parser and the second to pddl4j):
 
     /^($(filePaths))\\s*:\\s*line\\s*:\\s*(\\d*)\\s*:\\s*(Error|Warning)\\s*:\\s*(.*)$/gmi/1,3,2,0,4
-    
+
     /(error|warning) at line (\\d+), column (\\d+), file \\(($(filePaths))\\)\\s*:\\s*(.+)/ig/4,1,2,3,5
 
-To learn more about how exactly such settings are handled by Visual Studio Code, read this page: https://code.visualstudio.com/docs/getstarted/settings
+To learn more about how exactly such settings are handled by Visual Studio Code, read this page: [https://code.visualstudio.com/docs/getstarted/settings](https://code.visualstudio.com/docs/getstarted/settings).
 
 If you have other parsers that are not listed here and want to share a pointer to them and recommended configuration, let me know (dolejsi_pddl at outlook dot com) and I will add the description here.
