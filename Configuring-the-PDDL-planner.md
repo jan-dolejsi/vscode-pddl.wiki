@@ -14,7 +14,7 @@ For planner executables, the relevant configuration will be stored in following 
 * `pddlPlanner.epsilonTimeStep` (optional epsilon time step value defaulted to 0.001)
 
 For planner service, specify the url into the `pddlPlanner.executableOrService` setting e.g. [http://solver.planning.domains/solve](http://solver.planning.domains/solve).
-If you are interested to build your own service, implement the interface documented here: [http://solver.planning.domains/](http://solver.planning.domains/).
+If you are interested to build your own service, implement the interface documented here: [http://solver.planning.domains/](http://solver.planning.domains/). When implementing/hosting your own planning service, please expose it at a `/solve` to be recognized. The extension also supports a `/request` endpoint, which follows a asynchronous RESTful API, but that is not documented at this point. Let me know if there is interest.
 
 ## Recommended configuration for commonly used PDDL planners ##
 
