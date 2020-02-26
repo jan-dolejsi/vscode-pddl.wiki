@@ -62,7 +62,8 @@ If you have a planner executable and want to use it with this VS Code extension,
 
 ```text
 ; some other output that is not part of the plan
-*** cost ***: number
+***cost***: number
+***States evaluated***: number
 time: (some-instantaneous-action-name)
 time: (some-durative-action-name) [duration]
 ; some other output that separates plans in the output
