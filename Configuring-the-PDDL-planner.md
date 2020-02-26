@@ -61,11 +61,14 @@ This is assuming you have the location of the executable included into your `%pa
 If you have a planner executable and want to use it with this VS Code extension, ensure its output adheres to this format:
 
 ```text
-    ; some other output that is not part of the plan
-    time: (some-instantaneous-action-name)
-    time: (some-durative-action-name) [duration]
-    ; some other output that separates plans in the output
+; some other output that is not part of the plan
+*** cost ***: number
+time: (some-instantaneous-action-name)
+time: (some-durative-action-name) [duration]
+; some other output that separates plans in the output
 ```
+
+Where `***` are any non-numeric characters. Alternatively to `cost`, the word `metric` will also be detected.
 
 The planner may output multiple plans. They need to be separated in the output by a line that does not parse as a plan.
 
