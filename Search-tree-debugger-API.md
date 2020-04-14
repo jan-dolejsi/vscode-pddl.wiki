@@ -63,6 +63,11 @@ This adds further states to the tree and associates them with their parent state
 }
 ```
 
+## POST /state/visitedOrWorse
+
+This endpoint expects the same structure as `POST /state`. It labels the given state as dropped by the search
+on the grounds of state memoisation. The state was visited (or is worse than a previously visited state).
+
 ## POST /plan
 
 This accepts the same payload as the `/state` above. The planhead of the supplied state is rendered on the tree in green.
