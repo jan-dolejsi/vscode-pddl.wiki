@@ -11,7 +11,7 @@ End users can configure the PDDL extension to use their own PDDL parser to valid
 
 To configure a parser, invoke the "Configure PDDL parser" command (using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and follow the instructions.
 
-![Parser configuration via the UI](img/PDDL_parser_configuration.gif)
+![Parser configuration via the UI](https://raw.githubusercontent.com/wiki/jan-dolejsi/vscode-pddl/img/PDDL_parser_configuration.gif)
 
 For parser executables, your configuration will be stored in following settings:
 
@@ -28,11 +28,11 @@ If you are interested to build your own service, email me at dolejsi_pddl at out
 
 [Pddl4j](https://github.com/pellierd/pddl4j) supports both parsing of propositional PDDL and (simple) planning. To use it as a parser, use following command (`pddlParser.executableOrService`):
 
-    java -javaagent:d:/tools/pddl4j/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.parser.Parser
+    java
 
-and command line options (`pddlParser.executableOptions`):
+and command line arguments in (`pddlParser.executableOptions`):
 
-    $(parser) -o $(domain) -f $(problem)
+     -javaagent:c:/tools/pddl4j/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.parser.Parser -o $(domain) -f $(problem)
 
 where `-o` and `-f` are the switches expected by the parser. 
 
@@ -44,7 +44,7 @@ The [VAL toolset](https://github.com/KCL-Planning/VAL) includes a parser `Parser
 
 and use the default command line options (`pddlParser.executableOptions` setting):
 
-    $(parser) $(domain) $(problem)
+    $(domain) $(problem)
 
 ### Custom parser ###
 
