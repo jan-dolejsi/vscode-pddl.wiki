@@ -64,8 +64,9 @@ If you have a planner executable and want to use it with this VS Code extension,
 ; some other output that is not part of the plan
 ***cost***: number
 ***States evaluated***: number
-time: (some-instantaneous-action-name)
-time: (some-durative-action-name) [duration]
+time: (some-instantaneous-action-name args)
+time: (some-durative-action-name args) [duration]
+time: (some-durative-action-name args) [D:<duration>; C:<actionCost>]
 ; some other output that separates plans in the output
 ```
 
