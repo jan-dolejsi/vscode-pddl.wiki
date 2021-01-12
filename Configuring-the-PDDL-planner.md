@@ -22,7 +22,15 @@ First, see the list of [commonly used planners](https://github.com/nergmada/pddl
 
 ### Solver.planning.domains ###
 
-The default PDDL solver is [http://solver.planning.domains/solve](http://solver.planning.domains/solve). To use it again, simply set the URL into `pddlPlanner.executableOrService` setting again.
+The default PDDL solver is [http://solver.planning.domains/solve](http://solver.planning.domains/solve). It is now built-into the extension and there is no need to configure it. However, saving its URL into `pddlPlanner.executableOrService` also work.
+
+### LPG ###
+
+The [LPG Planner](https://lpg.unibs.it/lpg/) is available among the out-of-the-box supported planners since November 2020. That means its command-line options are also presented in the drop down, while invoking the planner and the output plans are parsed and visualized:
+
+![LPG Planner Support](https://raw.githubusercontent.com/wiki/jan-dolejsi/vscode-pddl/img/lpg_support.gif)
+
+It is recommended to use the `-noout` argument to avoid the creation of plan files on disk.
 
 ### PDDL4J ###
 
@@ -42,7 +50,7 @@ where `-o` and `-f` are the switches expected by the planner.
 
 ### POPF Planner ###
 
-The [POPF](https://github.com/LCAS/popf) planner can be configured easily by pasting in the executable name (`pddlPlanner.executableOrService` setting):
+The [POPF](https://github.com/LCAS/popf) planner can be configured easily by selecting it from the types of out-of-the-box supported planners. Alternatively, pasting in the executable name to the `pddlPlanner.executableOrService` setting also works:
 
 ```bash
     popf.exe
@@ -64,8 +72,9 @@ If you have a planner executable and want to use it with this VS Code extension,
 ; some other output that is not part of the plan
 ***cost***: number
 ***States evaluated***: number
-time: (some-instantaneous-action-name)
-time: (some-durative-action-name) [duration]
+time: (some-instantaneous-action-name args)
+time: (some-durative-action-name args) [duration]
+time: (some-durative-action-name args) [D:<duration>; C:<actionCost>]
 ; some other output that separates plans in the output
 ```
 
