@@ -75,3 +75,5 @@ The implementer is given the `displayWidth` (in pixels) and can decide on the _h
    const height = displayWidth / 2;
    planVizDiv.style.height = `${height}px`;
 ```
+
+It is also recommended to eliminate any randomness, so the same state always displays the same way. It is recommended to order all lists/sets lexicographically.
