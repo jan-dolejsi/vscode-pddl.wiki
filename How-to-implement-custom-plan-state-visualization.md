@@ -67,3 +67,11 @@ However, since the `allObjects` may be undefined (i.e. the domain and problem we
    const sortedBlocks = blocks.sort();
 ````
 
+# Fine-tuning the experience
+
+The implementer is given the `displayWidth` (in pixels) and can decide on the _height_ of the content. For the visual stability of the display (expecially in the visual search debugger), it is recommended to set the height of the hosting element:
+
+```javascript
+   const height = displayWidth / 2;
+   planVizDiv.style.height = `${height}px`;
+```
