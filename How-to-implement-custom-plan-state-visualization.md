@@ -6,7 +6,7 @@ To see your code changes reflected in the view, re-open the view pane, or hide i
 
 There are 6 possible ways how to render plan or state. Let's take the following function that you can implement to inject your visualization to the `planVizDiv` HTML `div` Element:
 
-```javacript
+```javascript
 /**
  * Populates the `planVizDiv` element with the plan visualization of the `finalState`.
  * @param {HTMLDivElement} planVizDiv host element on the page
@@ -19,8 +19,9 @@ function visualizeStateInDiv(planVizDiv, plan, finalState, displayWidth) {
       console.log(`${v.variableName}: ${v.value}`);
    }
 
-    ///...
-}```
+    //...
+}
+```
 
 ## Final state values
 
