@@ -2,6 +2,26 @@ When debugging the JavaScript custom visualization logic, open _Help_ > _Toggle 
 
 To see your code changes reflected in the view, re-open the view pane, or hide it (by switching to a different tab) and re-focus the view tab.
 
+# Connecting visualization to PDDL domain file
+
+The name of the JavaScript file must be configured in the `blocksworld.planviz.json` file next to the domain file. That is assuming the domain file is called `blocksworld.pddl`.
+
+```json
+{
+    "customVisualization": "blocksWorldViz.js"
+}
+```
+
+See [full example](https://github.com/jan-dolejsi/vscode-pddl-samples/blob/master/Blocksworld/blocksworld.planviz.json).
+
+The JavaScript script should implement one of the 6 [visualization methods](https://github.com/jan-dolejsi/pddl-gantt/blob/master/src/CustomVisualization.ts). The visualization function shall be registered in the module export (matching the [naming](https://github.com/jan-dolejsi/pddl-gantt/blob/master/src/CustomVisualization.ts)):
+
+```javascript
+module.exports = {
+   visualizePlanHtml: visualizePlanHtml, 
+};
+```
+
 # Understanding the function arguments
 
 There are 6 possible ways how to render plan or state. Let's take the following function that you can implement to inject your visualization to the `planVizDiv` HTML `div` Element:
