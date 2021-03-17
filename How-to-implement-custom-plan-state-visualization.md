@@ -98,8 +98,102 @@ The implementer is given the `displayWidth` (in pixels) and can decide on the _h
 
 It is also recommended to eliminate any randomness, so the same state always displays the same way. It is recommended to order all lists/sets lexicographically.
 
+# Rendering images from other servers
+
+All the 3 webview pages, where the custom plan/state visualization may be inserted are controlled by a Content Security Policy.
+The policy prevents the HTML from requesting resources from unknown locations. This prevents you from using images stored on local disk or remote server.
+You can however store the images (if small) as Base64 encoded or as SVG right inside the custom Javascript file. Example of that approach
+is the gripper image in the blocks world visualization.
+
+There are two supported external resources that you can use in your custom visualization, because they are already used by those pages:
+
+- Google charts
+- [Vis.js](https://visjs.org/) Network diagrams
+
+# Flow charts, trees, graphs and network diagrams
+
+A lot of different visualizations can be achieved with the [Vis.js](https://visjs.org/) Networks. Here is an example (static mocked diagram for simplicity):
+
+```javascript
+/**
+ * Populates the `planVizDiv` element with the plan visualization of the `finalState`.
+ * @param {HTMLDivElement} planVizDiv host element on the page
+ * @param {Plan} plan plan to be visualized
+ * @param {{variableName: string, value: number | boolean}[]} finalState final state of the `plan`
+ * @param {number} displayWidth desired width in pixels
+ */
+function visualizeStateInDiv(planVizDiv, plan, finalState, displayWidth) {
+    planVizDiv.style.height = `${displayWidth}px`;
+    for (const v of finalState) {
+        console.log(`${v.variableName}: ${v.value}`);
+    }
+
+    // values are accessible via a map:
+    const valueMap = new Map(finalState.map(i => [i.variableName, i.value]));
+
+    // mock example: create an array with nodes
+    const nodes = new vis.DataSet([
+        { id: 1, label: "node\none", shape: "box", color: "#97C2FC" },
+        { id: 2, label: "node\ntwo", shape: "circle", color: "#FFFF00" },
+        { id: 3, label: "node\nthree", shape: "diamond", color: "#FB7E81" },
+        {
+            id: 4,
+            label: "node\nfour",
+            shape: "dot",
+            size: 10,
+            color: "#7BE141",
+        },
+        { id: 5, label: "node\nfive", shape: "ellipse", color: "#6E6EFD" },
+        { id: 6, label: "node\nsix", shape: "star", color: "#C2FABC" },
+        { id: 7, label: "node\nseven", shape: "triangle", color: "#FFA807" },
+        {
+            id: 8,
+            label: "node\neight",
+            shape: "triangleDown",
+            color: "#6E6EFD",
+        },
+    ]);
+
+    // mock example: create an array with edges
+    const edges = new vis.DataSet([
+        { from: 1, to: 8, color: { color: "red" } },
+        { from: 1, to: 3, color: "rgb(20,24,200)" },
+        {
+            from: 1,
+            to: 2,
+            color: { color: "rgba(30,30,30,0.2)", highlight: "blue" },
+        },
+        { from: 2, to: 4, color: { inherit: "to" } },
+        { from: 2, to: 5, color: { inherit: "from" } },
+        { from: 5, to: 6, color: { inherit: "both" } },
+        { from: 6, to: 7, color: { color: "#ff0000", opacity: 0.3 } },
+        { from: 6, to: 8, color: { opacity: 0.3 } },
+    ]);
+
+    const data = {
+        nodes: nodes,
+        edges: edges,
+    };
+    const options = {
+        nodes: {
+            shape: "circle",
+          },
+    };
+    const network = new vis.Network(planVizDiv, data, options);
+
+    // optionally handle events on the `network` object
+}
+
+module.exports = {
+    visualizeStateInDiv: visualizeStateInDiv
+};
+```
+
+This code will insert a [simple diagram](https://visjs.github.io/vis-network/examples/network/edgeStyles/colors.html) to the state/plan visualization.
+
 # Examples
 
 - [Blocks world](https://github.com/jan-dolejsi/vscode-pddl-samples/blob/master/Blocksworld/blocksWorldViz.js)
 - [Coffee machine](https://github.com/jan-dolejsi/vscode-pddl-samples/blob/master/CoffeeMachine/coffeeMachineView.js) gauges
+- [Network diagram](https://github.com/jan-dolejsi/vscode-pddl/blob/master/src/test/planning/domainPlanVisualizer.js)
 - DriverLog ... work in progress
