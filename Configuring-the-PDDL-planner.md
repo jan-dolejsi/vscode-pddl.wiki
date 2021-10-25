@@ -48,6 +48,8 @@ It is recommended to use the `-noout` argument to avoid the creation of plan fil
 
 ![PDDL4J Planner Support](https://raw.githubusercontent.com/wiki/jan-dolejsi/vscode-pddl/img/pddl4j_support.gif)
 
+Done. Nothing else needs to be configured. You are ready to call the planner from the UI.
+
 It is also possible to use the _javaagent_ option, but it needs to be added to VS Code using the _Command_ kind of planner and entering command such as into the `path` element:
 
 ```bash
