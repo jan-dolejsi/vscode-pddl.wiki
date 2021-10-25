@@ -48,11 +48,19 @@ It is recommended to use the `-noout` argument to avoid the creation of plan fil
 
 ![PDDL4J Planner Support](https://raw.githubusercontent.com/wiki/jan-dolejsi/vscode-pddl/img/pddl4j_support.gif)
 
-The default command line options (`pddl.planners > [] > syntax` setting):
+It is also possible to use the _javaagent_ option, but it needs to be added to VS Code using the _Command_ kind of planner and entering command such as into the `path` element:
 
 ```bash
-$(planner) -o $(domain) -f $(problem) $(options)
+java -javaagent:d:/tools/pddl4j/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP
 ```
+
+And the command line options (using the `syntax` element):
+
+```bash
+    $(planner) $(options) -o $(domain) -f $(problem)
+```
+
+where -o and -f are the switches expected by the planner.
 
 ### POPF Planner
 
