@@ -5,15 +5,25 @@ End users can configure the PDDL extension to use their own PDDL planner. There 
 * planner executables
 * planning service
 
-To configure a planner, invoke the _PDDL: Configure PDDL planner_ command (using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and follow the instructions.
+To configure a planner, use the _PDDL: Overview Page_ or invoke the _PDDL: Select planner_ command (using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and follow the instructions.
 
-For planner executables, the relevant configuration will be stored in following settings:
+The relevant configuration will be stored in following settings:
 
-* `pddlPlanner.executableOrService` (mandatory settings pointing to the executable/command)
-* `pddlPlanner.executableOptions` (optional specification of command line arguments)
+* `pddl.planners` (array of planner configurations)
+* `pddl.selectedPlanner` (currently active planner - also displayed in the status bar)
 * `pddlPlanner.epsilonTimeStep` (optional epsilon time step value defaulted to 0.001)
 
-For planner service, specify the url into the `pddlPlanner.executableOrService` setting e.g. [http://solver.planning.domains/solve](http://solver.planning.domains/solve).
+The entries in the `pddl.planners` list may have following properties:
+
+* `title`: e.g. "POPF"
+* `kind`: popf, pddl4j, EXECUTABLE, SERVICE_SYNC, JAVA_JAR, NODE_JS_SCRIPT, ...
+* `canConfigure`: true (if end-user should be offered the option to re-configure the planner
+* `path`: executable/script path (for locally executing services this could be the location of the service executable)
+* `url`: planning service URL e.g. http://localhost:8080/solve
+* `syntax`: e.g. "$(planner) -o $(domain) -f $(problem) $(options)",
+
+Note that the http://solver.planning.domains/solve service does not need to be registered - it is offered by the extension.
+
 If you are interested to build your own service, implement the interface documented here: [http://solver.planning.domains/](http://solver.planning.domains/). When implementing/hosting your own planning service, please expose it at a `/solve` to be recognized. The extension also supports a `/request` endpoint, which follows a asynchronous RESTful API, but that is not documented at this point. Let me know if there is interest.
 
 ## Recommended configuration for commonly used PDDL planners
@@ -22,7 +32,7 @@ First, see the list of [commonly used planners](https://github.com/nergmada/pddl
 
 ### Solver.planning.domains
 
-The default PDDL solver is [http://solver.planning.domains/solve](http://solver.planning.domains/solve). It is now built-into the extension and there is no need to configure it. However, saving its URL into `pddlPlanner.executableOrService` also work.
+The default PDDL solver is [http://solver.planning.domains/solve](http://solver.planning.domains/solve). It is now built-into the extension and there is no need to configure it.
 
 ### LPG
 
@@ -38,17 +48,27 @@ It is recommended to use the `-noout` argument to avoid the creation of plan fil
 
 ![PDDL4J Planner Support](https://raw.githubusercontent.com/wiki/jan-dolejsi/vscode-pddl/img/pddl4j_support.gif)
 
-### POPF Planner
+Done. Nothing else needs to be configured. You are ready to call the planner from the UI.
 
-The [POPF](https://github.com/LCAS/popf) planner can be configured easily by selecting it from the types of out-of-the-box supported planners. Alternatively, pasting in the executable name to the `pddlPlanner.executableOrService` setting also works:
+It is also possible to use the _javaagent_ option, but it needs to be added to VS Code using the _Command_ kind of planner and entering command such as into the `path` element:
 
 ```bash
-    popf.exe
+java -javaagent:d:/tools/pddl4j/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP
 ```
 
-This is assuming you have the location of the executable included into your `%path%` environment variable. Otherwise simply specify the full path.
+And the command line options (using the `syntax` element):
 
-... and use the default command line options (`pddlPlanner.executableOptions` setting):
+```bash
+    $(planner) $(options) -o $(domain) -f $(problem)
+```
+
+where -o and -f are the switches expected by the planner.
+
+### POPF Planner
+
+The [POPF](https://github.com/LCAS/popf) planner can be configured easily by selecting it from the types of out-of-the-box supported planners. 
+
+The default command line options (`pddl.planners > [] > syntax` setting):
 
 ```bash
     $(planner) $(options) $(domain) $(problem)
